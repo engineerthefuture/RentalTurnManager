@@ -27,6 +27,7 @@ on:
 
 env:
   DOTNET_VERSION: '10.0.x'
+  NODE_VERSION: '24.x'
   AWS_REGION: ${{ vars.AWS_REGION || 'us-east-1' }}
   AWS_ACCOUNT_ID: ${{ secrets.AWS_ACCOUNT_ID }}
   OIDC_ROLE_NAME: ${{ secrets.OIDC_ROLE_NAME }}
@@ -42,6 +43,19 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v5
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Install Messaging Lambda dependencies
+        working-directory: src/RentalTurnManager.MessagingLambda
+        run: npm ci --omit=dev
+
+      - name: Test Messaging Lambda
+        working-directory: src/RentalTurnManager.MessagingLambda
+        run: npm test
 
       - name: Setup .NET
         uses: actions/setup-dotnet@v5
@@ -163,7 +177,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: ${{ env.NODE_VERSION }}
 
       - name: Install Lambda tools
         run: dotnet tool install -g Amazon.Lambda.Tools
