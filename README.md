@@ -304,6 +304,18 @@ The cancel link includes the cleaner ID and property ID, allowing the system to 
 2. **.NET 10 SDK**: Install from https://dotnet.microsoft.com/download
 3. **GitHub Account**: For hosting code and running CI/CD
 4. **IMAP Email Account**: Gmail, iCloud, or other IMAP-enabled email provider
+5. **Node.js 24**: For developing and testing the Messaging Lambda (`nodejs24.x` on AWS)
+
+Run the Messaging Lambda tests with Node.js 24:
+
+```bash
+cd src/RentalTurnManager.MessagingLambda
+npm ci --omit=dev
+npm test
+```
+
+These tests cover handler execution, reply deduplication, state persistence, and
+failure handling with AWS and browser operations mocked. They run in CI before deployment.
 
 ### Initial Configuration
 
